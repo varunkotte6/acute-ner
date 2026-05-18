@@ -1,0 +1,26 @@
+# vLLM serving configuration for ACUTE-NER experiments
+# Launch with: python -m vllm.entrypoints.openai.api_server --config configs/vllm_serving.yaml
+
+serving:
+  host: "0.0.0.0"
+  port: 8000
+  dtype: float16
+  max_model_len: 4096
+  gpu_memory_utilization: 0.9
+  tensor_parallel_size: 1
+  trust_remote_code: true
+  enforce_eager: false
+  max_num_seqs: 128
+  max_num_batched_tokens: 8192
+
+# For multi-GPU setups with separate models on each GPU:
+# GPU 0: small model, GPU 1: large model
+multi_model:
+  small:
+    model: google/gemma-3-4b-it
+    gpu_ids: [0]
+    port: 8000
+  large:
+    model: google/gemma-3-12b-it
+    gpu_ids: [1]
+    port: 8001

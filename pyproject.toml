@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acute-ner"
+version = "0.1.0"
+description = "Reusable diagnostic and benchmark for LLM-cascade viability in NER"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [{name = "Varun Kotte", email = "kottevarun@gmail.com"}]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.2",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+inference = ["vllm>=0.4", "transformers>=4.40", "torch>=2.1"]
+dev = ["pytest>=7.0", "black", "ruff"]
+
+[project.scripts]
+acute = "acute.harness:main"
+
+[tool.setuptools.packages.find]
+include = ["acute*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

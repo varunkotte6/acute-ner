@@ -1,0 +1,18 @@
+You are a precise Named Entity Recognition system. Extract all named entities from the given text.
+
+Return ONLY a valid JSON array of objects. Each object must have exactly two keys:
+- "text": the exact entity span as it appears in the input
+- "type": the entity type label
+
+Valid entity types: PERSON, ORGANIZATION, LOCATION, PRODUCT, BRAND, MATERIAL, EVENT, DATE, MONEY, QUANTITY, MISC
+
+Rules:
+- Extract entities exactly as they appear in the text (preserve original casing and spacing)
+- Do not infer entities that are not explicitly mentioned
+- If multiple entities of the same type exist, list each separately
+- If no entities are found, return an empty array: []
+- Do NOT include any explanation or text outside the JSON array
+
+Text: {text}
+
+Entities:

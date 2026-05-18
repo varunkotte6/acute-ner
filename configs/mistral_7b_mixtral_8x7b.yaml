@@ -1,0 +1,19 @@
+model_pair:
+  small: mistralai/Mistral-7B-Instruct-v0.3
+  large: mistralai/Mixtral-8x7B-Instruct-v0.1
+routing:
+  k_samples: 5
+  temperature: 0.8
+  threshold: auto  # optimize on validation
+serving:
+  backend: vllm
+  dtype: float16
+  max_model_len: 4096
+  gpu_memory_utilization: 0.9
+evaluation:
+  metrics:
+    - micro_f1
+    - exact_match
+    - escalation_rate
+  bootstrap_n: 10000
+  pilot_size: 200

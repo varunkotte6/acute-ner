@@ -1,0 +1,130 @@
+{
+  "description": "Reference results from ACUTE paper Table 2: Gemma-3-4B/12B cascade across 10 datasets",
+  "model_pair": {
+    "small": "google/gemma-3-4b-it",
+    "large": "google/gemma-3-12b-it"
+  },
+  "settings": {
+    "k_samples": 5,
+    "temperature": 0.8,
+    "threshold": "auto (optimized per dataset on validation split)"
+  },
+  "datasets": {
+    "CAMERA": {
+      "domain": "camera",
+      "n_test": 2187,
+      "small_f1": 71.5,
+      "large_f1": 73.3,
+      "acute_f1": 77.3,
+      "delta_f1": 4.0,
+      "escalation_pct": 34.0,
+      "speedup": 1.28,
+      "significant": true
+    },
+    "APERTURE": {
+      "domain": "camera",
+      "n_test": 2187,
+      "small_f1": 85.0,
+      "large_f1": 84.1,
+      "acute_f1": 85.0,
+      "delta_f1": 0.9,
+      "escalation_pct": 0.0,
+      "speedup": 1.32,
+      "significant": false
+    },
+    "ISO": {
+      "domain": "camera",
+      "n_test": 2187,
+      "small_f1": 74.6,
+      "large_f1": 68.0,
+      "acute_f1": 73.6,
+      "delta_f1": 5.6,
+      "escalation_pct": 0.0,
+      "speedup": 1.27,
+      "significant": true
+    },
+    "LENS": {
+      "domain": "camera",
+      "n_test": 1640,
+      "small_f1": 64.3,
+      "large_f1": 65.7,
+      "acute_f1": 65.7,
+      "delta_f1": 0.0,
+      "escalation_pct": 1.4,
+      "speedup": 0.97,
+      "significant": false
+    },
+    "PRODUCT": {
+      "domain": "e-commerce",
+      "n_test": 1550,
+      "small_f1": 68.2,
+      "large_f1": 71.4,
+      "acute_f1": 74.1,
+      "delta_f1": 2.7,
+      "escalation_pct": 28.5,
+      "speedup": 1.24,
+      "significant": true
+    },
+    "BRAND": {
+      "domain": "e-commerce",
+      "n_test": 1550,
+      "small_f1": 82.1,
+      "large_f1": 83.6,
+      "acute_f1": 84.2,
+      "delta_f1": 0.6,
+      "escalation_pct": 5.2,
+      "speedup": 1.31,
+      "significant": false
+    },
+    "MATERIAL": {
+      "domain": "e-commerce",
+      "n_test": 1200,
+      "small_f1": 79.4,
+      "large_f1": 80.1,
+      "acute_f1": 81.3,
+      "delta_f1": 1.2,
+      "escalation_pct": 8.7,
+      "speedup": 1.29,
+      "significant": true
+    },
+    "WikiANN": {
+      "domain": "general",
+      "n_test": 10000,
+      "small_f1": 56.9,
+      "large_f1": 62.2,
+      "acute_f1": 57.0,
+      "delta_f1": -5.2,
+      "escalation_pct": 4.2,
+      "speedup": 0.54,
+      "significant": true
+    },
+    "Few-NERD": {
+      "domain": "general",
+      "n_test": 18824,
+      "small_f1": 30.9,
+      "large_f1": 42.4,
+      "acute_f1": 34.1,
+      "delta_f1": -8.3,
+      "escalation_pct": 14.6,
+      "speedup": 1.22,
+      "significant": true
+    },
+    "WNUT-17": {
+      "domain": "general",
+      "n_test": 1287,
+      "small_f1": 25.8,
+      "large_f1": 34.0,
+      "acute_f1": 25.3,
+      "delta_f1": -8.7,
+      "escalation_pct": 10.0,
+      "speedup": 0.57,
+      "significant": true
+    }
+  },
+  "summary": {
+    "structured_wins": "7/7",
+    "open_domain_wins": "0/3",
+    "viability_loocv_accuracy": "9/10",
+    "total_test_queries": 42612
+  }
+}

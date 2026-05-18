@@ -1,0 +1,19 @@
+model_pair:
+  small: google/gemma-3-4b-it
+  large: google/gemma-3-12b-it
+routing:
+  k_samples: 5
+  temperature: 0.8
+  threshold: auto  # optimize on validation
+serving:
+  backend: vllm
+  dtype: float16
+  max_model_len: 4096
+  gpu_memory_utilization: 0.9
+evaluation:
+  metrics:
+    - micro_f1
+    - exact_match
+    - escalation_rate
+  bootstrap_n: 10000
+  pilot_size: 200
